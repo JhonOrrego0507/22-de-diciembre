@@ -10,13 +10,16 @@ main{max-width:72rem}.intro{min-height:0;display:block;text-align:left;padding:c
 .hero-foto{object-fit:contain;aspect-ratio:auto;max-height:31rem;background:#1a111d}.video{width:min(100%,35rem);max-width:35rem;max-height:none;aspect-ratio:3 / 4;border-radius:1.1rem;box-shadow:0 16px 60px #13081380}.music-player{text-align:center;margin:0 auto 5rem;width:min(100%,22rem)}.music-player iframe{width:100%;min-height:200px;aspect-ratio:16 / 9;border:0;border-radius:.6rem;background:#140e19}.music-player a{color:var(--muted);font-size:.88rem}.out{padding-bottom:1.25rem}
 @media(max-width:680px){.heart-decoration{top:.54rem;right:.4rem;transform:scale(.75);transform-origin:top right}.hero-foto{max-height:none}.letter .eyebrow{padding-right:2rem}}@media(prefers-reduced-motion:reduce){.heart-decoration svg{animation:none}}
 .film-seek{display:flex;gap:.7rem;align-items:center;width:min(100%,35rem);margin:.7rem auto 0}.film-seek input{width:100%;min-height:32px;accent-color:var(--gold);cursor:pointer}.film-seek span{min-width:3.2rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}.film-seek[hidden]{display:none}.intro .music-player{margin:1rem 0 0;width:min(100%,20rem);text-align:left}.intro .music-player iframe{display:block;min-height:200px;aspect-ratio:16/9}.intro .music-player a{display:inline-block;margin-top:.35rem}.intro .music-player a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.music-cue{color:var(--gold)!important;font:600 1.02rem/1.45 system-ui!important;margin:0 0 .55rem!important}.letter-fallback{display:block;border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;padding:.34rem 0;cursor:pointer;text-decoration:underline;text-underline-offset:.2rem}.letter-fallback:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 <body><main>
 <header class="intro"><div class="intro-grid"><div><div class="eyebrow">De Jhon, para Diana</div><h1>Un lugar<br> para nosotros</h1><p>Antes de hablarte de 2027, quiero decirte algo de hoy.</p><div class="music-player" aria-label="Escuchar La constante desde el segundo 16">
-  <iframe src="https://www.youtube-nocookie.com/embed/w756p0TU-dc?autoplay=1&amp;start=16&amp;playsinline=1&amp;rel=0" title="La constante · Enrique Bunbury" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <a href="https://www.youtube.com/watch?v=w756p0TU-dc&amp;t=16s" target="_blank" rel="noopener noreferrer">La constante · Enrique Bunbury</a>
+  <p class="music-cue" id="music-cue">Pulsa ▶ para abrir la carta</p>
+  <iframe id="song-player" src="https://www.youtube-nocookie.com/embed/w756p0TU-dc?start=16&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fjhonorrego0507.github.io" aria-describedby="music-cue" title="La constante · Enrique Bunbury" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <a href="https://www.youtube.com/watch?v=w756p0TU-dc&amp;t=16s" target="_blank" rel="noopener noreferrer" id="song-fallback">La constante · Enrique Bunbury</a>
+  <button id="open-silent" type="button" class="letter-fallback">Abrir la carta sin música</button>
 </div></div><img class="hero-foto" src="paseo.jpg" alt="Un retrato de nosotros tres durante un paseo"></div></header>
-<div id="contenido">
+<div id="contenido" hidden>
 <section class="panel letter" id="carta" tabindex="-1">
 <div class="heart-decoration" aria-hidden="true">
 <svg viewBox="0 0 32 32"><path d="M16 28S3 19 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 8-13 17-13 17Z"/></svg>
@@ -66,4 +69,28 @@ main{max-width:72rem}.intro{min-height:0;display:block;text-align:left;padding:c
  }),{threshold:.22});
  parts.forEach(p=>show.observe(p));
 })();
-</script></body></html>
+
+const musicLetter=document.querySelector('#contenido');
+const songCue=document.querySelector('#music-cue');
+const silentOpen=document.querySelector('#open-silent');
+let letterShown=false;
+function openFromMusic(advance){
+ if(letterShown)return;
+ letterShown=true;
+ musicLetter.hidden=false;
+ silentOpen.hidden=true;
+ songCue.textContent='Una canción para ti';
+ if(advance)requestAnimationFrame(()=>document.querySelector('#carta').scrollIntoView({block:'start'}));
+}
+silentOpen.addEventListener('click',()=>openFromMusic(true));
+document.querySelector('#song-fallback').addEventListener('click',()=>openFromMusic(false));
+window.onYouTubeIframeAPIReady=function(){
+ new YT.Player('song-player',{events:{
+  onReady(e){if(e.target.getPlayerState()===1)openFromMusic(true);},
+  onStateChange(e){if(e.data===1)openFromMusic(true);}
+ }});
+};
+</script>
+<script async src="https://www.youtube.com/iframe_api"></script>
+<noscript><style>#contenido[hidden]{display:block!important}.music-cue,.letter-fallback{display:none!important}</style></noscript>
+</body></html>
