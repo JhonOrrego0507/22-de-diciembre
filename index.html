@@ -9,9 +9,13 @@ main{max-width:72rem}.intro{min-height:0;display:block;text-align:left;padding:c
 .letter{position:relative;overflow:hidden}.heart-decoration{position:absolute;top:1.1rem;right:1.5rem;width:4.6rem;height:5.8rem;pointer-events:none;color:#a76679;opacity:.63}.heart-decoration svg{position:absolute;width:1.4rem;fill:none;stroke:currentColor;stroke-width:1.45;animation:latido-suave 5.2s ease-in-out infinite}.heart-decoration svg:nth-child(1){left:9%;top:21%;width:1.55rem}.heart-decoration svg:nth-child(2){right:5%;top:4%;width:.83rem;animation-delay:-1.4s}.heart-decoration svg:nth-child(3){right:0;top:42%;width:1rem;animation-delay:-3s}@keyframes latido-suave{0%,100%{transform:translateY(0) rotate(-7deg);opacity:.63}50%{transform:translateY(-5px) rotate(4deg);opacity:1}}
 .hero-foto{object-fit:contain;aspect-ratio:auto;max-height:31rem;background:#1a111d}.video{width:min(100%,35rem);max-width:35rem;max-height:none;aspect-ratio:3 / 4;border-radius:1.1rem;box-shadow:0 16px 60px #13081380}.music-player{text-align:center;margin:0 auto 5rem;width:min(100%,22rem)}.music-player iframe{width:100%;min-height:200px;aspect-ratio:16 / 9;border:0;border-radius:.6rem;background:#140e19}.music-player a{color:var(--muted);font-size:.88rem}.out{padding-bottom:1.25rem}
 @media(max-width:680px){.heart-decoration{top:.54rem;right:.4rem;transform:scale(.75);transform-origin:top right}.hero-foto{max-height:none}.letter .eyebrow{padding-right:2rem}}@media(prefers-reduced-motion:reduce){.heart-decoration svg{animation:none}}
-.film-seek{display:flex;gap:.7rem;align-items:center;width:min(100%,35rem);margin:.7rem auto 0}.film-seek input{width:100%;min-height:32px;accent-color:var(--gold);cursor:pointer}.film-seek span{min-width:3.2rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}.film-seek[hidden]{display:none}</style>
+.film-seek{display:flex;gap:.7rem;align-items:center;width:min(100%,35rem);margin:.7rem auto 0}.film-seek input{width:100%;min-height:32px;accent-color:var(--gold);cursor:pointer}.film-seek span{min-width:3.2rem;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}.film-seek[hidden]{display:none}.intro .music-player{margin:1rem 0 0;width:min(100%,20rem);text-align:left}.intro .music-player iframe{display:block;min-height:200px;aspect-ratio:16/9}.intro .music-player a{display:inline-block;margin-top:.35rem}.intro .music-player a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+</style>
 <body><main>
-<header class="intro"><div class="intro-grid"><div><div class="eyebrow">De Jhon, para Diana</div><h1>Un lugar<br> para nosotros</h1><p>Antes de hablarte de 2027, quiero decirte algo de hoy.</p></div><img class="hero-foto" src="paseo.jpg" alt="Un retrato de nosotros tres durante un paseo"></div></header>
+<header class="intro"><div class="intro-grid"><div><div class="eyebrow">De Jhon, para Diana</div><h1>Un lugar<br> para nosotros</h1><p>Antes de hablarte de 2027, quiero decirte algo de hoy.</p><div class="music-player" aria-label="Escuchar La constante desde el segundo 16">
+  <iframe src="https://www.youtube-nocookie.com/embed/w756p0TU-dc?autoplay=1&amp;start=16&amp;playsinline=1&amp;rel=0" title="La constante · Enrique Bunbury" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <a href="https://www.youtube.com/watch?v=w756p0TU-dc&amp;t=16s" target="_blank" rel="noopener noreferrer">La constante · Enrique Bunbury</a>
+</div></div><img class="hero-foto" src="paseo.jpg" alt="Un retrato de nosotros tres durante un paseo"></div></header>
 <div id="contenido">
 <section class="panel letter" id="carta" tabindex="-1">
 <div class="heart-decoration" aria-hidden="true">
@@ -33,10 +37,7 @@ main{max-width:72rem}.intro{min-height:0;display:block;text-align:left;padding:c
 <video class="video" controls autoplay muted playsinline preload="auto" poster="portada.jpg" aria-label="Recuerdos familiares: los anillos, la playa, el paseo y las velitas"><source src="un-lugar-para-nosotros.mp4" type="video/mp4"></video><div class="film-seek" hidden><input id="film-progress" type="range" min="0" max="0" step="0.05" value="0" aria-label="Posición del video familiar"><span id="film-time" aria-hidden="true">0:00</span></div>
 </section>
 <footer class="out"><div class="eyebrow">Para los dos que más amo</div><blockquote>Quiero seguir demostrándolo.</blockquote></footer>
-<div class="music-player" aria-label="Música de la carta">
-  <iframe src="https://www.youtube-nocookie.com/embed/w756p0TU-dc?autoplay=1&amp;start=16&amp;playsinline=1&amp;rel=0" title="La constante · Enrique Bunbury" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <a href="https://www.youtube.com/watch?v=w756p0TU-dc&amp;t=16s" target="_blank" rel="noopener noreferrer">La constante · Enrique Bunbury</a>
-</div>
+
 </div></main>
 <script>
 (() => {
